@@ -12,6 +12,7 @@
  */
 
 import { randomBytes } from 'node:crypto'
+import type { AddressInfo } from 'node:net'
 import { networkInterfaces } from 'node:os'
 import { WebSocket, WebSocketServer } from 'ws'
 import * as Y from 'yjs'
@@ -150,9 +151,10 @@ function addEvent(room: RoomState, type: WorkEvent['type'], message: string, aut
 }
 
 export class CollabServer {
-  readonly port: number
+  port: number
   readonly path: string
   readonly wss: WebSocketServer
+  readonly ready: Promise<void>
   readonly rooms = new Map<string, RoomState>()
   private nextClientId = 1
 
@@ -160,6 +162,18 @@ export class CollabServer {
     this.port = port
     this.path = path
     this.wss = new WebSocketServer({ port, host: '0.0.0.0', path })
+    this.ready = new Promise<void>((resolve, reject) => {
+      this.wss.once('listening', () => {
+        const address = this.wss.address()
+        if (typeof address === 'object' && address !== null) {
+          this.port = (address as AddressInfo).port
+        }
+        resolve()
+      })
+      this.wss.once('error', (error: Error) => {
+        reject(error)
+      })
+    })
     this.wss.on('connection', (ws, req) => this.handleConnection(ws, req))
     this.wss.on('error', (error: Error) => {
       console.error('[dsh-collab] WebSocket server error:', error.message)

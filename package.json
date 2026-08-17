@@ -28,13 +28,15 @@
     "typecheck": "tsc --noEmit",
     "prepack": "npm run build",
     "relay": "node server/relay-server.mjs",
-    "relay:ts": "node --experimental-strip-types server/relay-server.ts"
+    "relay:ts": "node --experimental-strip-types server/relay-server.ts",
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "files": [
     "lib",
     "server",
     "cordis.patch.yml",
     "README.md",
+    "README.en.md",
     "LICENSE"
   ],
   "keywords": [

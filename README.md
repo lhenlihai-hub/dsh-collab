@@ -1,5 +1,7 @@
 # dsh-collab
 
+[English](README.en.md) | 中文
+
 DeepSeek Harness (dsh) 插件：极低门槛的多人代码协作。
 
 用户只需要安装插件，打开 dsh 右侧的 👥 面板，输入同一个**房间号 + 信任密码**，就能开始一起编辑同一个代码缓冲。
