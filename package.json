@@ -1,0 +1,76 @@
+{
+  "name": "dsh-collab",
+  "version": "0.1.0",
+  "description": "Minimal room-based multi-person code collaboration for DeepSeek Harness. Install the plugin, enter a room number + password, and collaborate in real time with Yjs. Includes basic commit snapshots and work records, and can run through a public relay to escape the LAN.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build",
+    "relay": "node server/relay-server.mjs",
+    "relay:ts": "node --experimental-strip-types server/relay-server.ts"
+  },
+  "files": [
+    "lib",
+    "server",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "collaboration",
+    "crdt",
+    "yjs",
+    "lan"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lhenlihai-hub/dsh-collab.git"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "yjs": "^13.6.32"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@types/node": "^22.20.0",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "^18.3.5",
+    "@types/ws": "^8.18.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsdown": "0.22.2",
+    "typescript": "~5.7.2"
+  },
+  "homepage": "https://github.com/lhenlihai-hub/dsh-collab#readme",
+  "bugs": {
+    "url": "https://github.com/lhenlihai-hub/dsh-collab/issues"
+  }
+}

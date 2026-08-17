@@ -1,0 +1,4 @@
+# dsh-collab bundle patch: insert the host half into the web profile.
+- insert:
+    - id: collab
+      name: 'dsh-collab'
